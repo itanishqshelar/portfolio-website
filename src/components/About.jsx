@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { personalInfo, skills } from "../data/portfolio";
-import aboutImg from "../assets/Tanishq-shelar.jpg";
+import aboutImg from "../assets/Tanishq-shelar.webp";
 import {
     SiPytorch,
     SiTensorflow,
@@ -102,6 +102,10 @@ export default function About() {
                             className="about-avatar"
                             src={aboutImg}
                             alt={personalInfo.name}
+                            width={280}
+                            height={280}
+                            loading="lazy"
+                            decoding="async"
                         />
                     </motion.div>
 

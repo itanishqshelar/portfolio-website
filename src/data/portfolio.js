@@ -66,6 +66,7 @@ export const projects = [
       "A modern department website featuring event management, gallery, hall of fame, and responsive design with dynamic content from Supabase.",
     tags: ["Next.js", "Supabase", "Framer motion", "CSS"],
     category: "Frontend",
+    live: "https://it-apsit.vercel.app/"
 
   },
   {
