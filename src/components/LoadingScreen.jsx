@@ -1,27 +1,42 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import pfp from "../assets/portfolio-pfp.gif";
+import aboutImg from "../assets/Tanishq-shelar.webp";
+import memojiImg from "../assets/tanishq-mememojis.png";
 import "./LoadingScreen.css";
+
+const MEDIA_SOURCES = [pfp, aboutImg, memojiImg, "/assets/ts-logo.png"];
+const MIN_DISPLAY_MS = 1200;
+
+function preloadImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = resolve;
+    img.onerror = resolve; // don't block on failure
+    img.src = src;
+  });
+}
 
 export default function LoadingScreen({ onFinish }) {
   const [progress, setProgress] = useState(0);
   const [fadeOut, setFadeOut] = useState(false);
+  const startTime = useRef(Date.now());
 
   useEffect(() => {
-    const duration = 2800; // total loading time in ms
-    const interval = 20;
-    const step = 100 / (duration / interval);
+    let loaded = 0;
+    const total = MEDIA_SOURCES.length;
 
-    const timer = setInterval(() => {
-      setProgress((prev) => {
-        const next = prev + step;
-        if (next >= 100) {
-          clearInterval(timer);
-          return 100;
-        }
-        return next;
-      });
-    }, interval);
+    const promises = MEDIA_SOURCES.map((src) =>
+      preloadImage(src).then(() => {
+        loaded += 1;
+        setProgress(Math.round((loaded / total) * 100));
+      })
+    );
 
-    return () => clearInterval(timer);
+    Promise.all(promises).then(() => {
+      const elapsed = Date.now() - startTime.current;
+      const remaining = Math.max(0, MIN_DISPLAY_MS - elapsed);
+      setTimeout(() => setProgress(100), remaining);
+    });
   }, []);
 
   useEffect(() => {

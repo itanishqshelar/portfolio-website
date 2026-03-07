@@ -104,7 +104,6 @@ export default function About() {
                             alt={personalInfo.name}
                             width={280}
                             height={280}
-                            loading="lazy"
                             decoding="async"
                         />
                     </motion.div>
