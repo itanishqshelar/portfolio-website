@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, FileText } from "lucide-react";
 import { personalInfo } from "../data/portfolio";
-import pfp from "../assets/portfolio-pfp.gif";
+import pfp from "../assets/portfolio-pfp.webp";
 import "./Hero.css";
 
 export default function Hero() {

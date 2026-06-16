@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from "react";
-import pfp from "../assets/portfolio-pfp.gif";
+import pfp from "../assets/portfolio-pfp.webp";
 import aboutImg from "../assets/Tanishq-shelar.webp";
-import memojiImg from "../assets/tanishq-mememojis.png";
 import "./LoadingScreen.css";
 
-const MEDIA_SOURCES = [pfp, aboutImg, memojiImg, "/assets/ts-logo.png"];
-const MIN_DISPLAY_MS = 1200;
+// Only preload above-the-fold assets: pfp (Hero) + photo (About) + logo
+// The Contact memoji is below the fold and loads lazily
+const MEDIA_SOURCES = [pfp, aboutImg, "/assets/ts-logo.png"];
+const MIN_DISPLAY_MS = 800;
 
 function preloadImage(src) {
   return new Promise((resolve) => {

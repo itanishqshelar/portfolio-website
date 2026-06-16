@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin, Twitter, Mail } from "lucide-react";
 import { socialLinks } from "../data/portfolio";
-import memojiImg from "../assets/tanishq-mememojis.png";
+import memojiImg from "../assets/tanishq-mememojis.webp";
 import "./Contact.css";
 
 const iconMap = {
@@ -72,6 +72,8 @@ export default function Contact() {
                             src={memojiImg}
                             alt="Tanishq Memoji"
                             className="contact-memoji-img"
+                            loading="lazy"
+                            decoding="async"
                         />
                     </motion.div>
                 </div>
