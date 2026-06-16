@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin, Twitter, Mail } from "lucide-react";
-import { socialLinks } from "../data/portfolio";
 import memojiImg from "../assets/tanishq-mememojis.webp";
 import "./Contact.css";
 
@@ -11,7 +10,7 @@ const iconMap = {
     Mail,
 };
 
-export default function Contact() {
+export default function Contact({ socialLinks }) {
     return (
         <section id="contact" className="contact">
             <div className="contact-inner">

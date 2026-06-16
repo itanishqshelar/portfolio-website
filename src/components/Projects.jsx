@@ -19,7 +19,6 @@ import {
     SiVite,
     SiGoogle,
 } from "react-icons/si";
-import { projects } from "../data/portfolio";
 import "./Projects.css";
 
 const tagIconMap = {
@@ -46,7 +45,7 @@ const tagIconMap = {
 
 
 
-export default function Projects() {
+export default function Projects({ projects }) {
     const categories = ["All", ...new Set(projects.map((p) => p.category))];
     const [activeFilter, setActiveFilter] = useState("All");
 

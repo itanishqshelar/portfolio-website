@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { personalInfo, skills } from "../data/portfolio";
 import aboutImg from "../assets/Tanishq-shelar.webp";
 import {
     SiPytorch,
@@ -62,7 +61,7 @@ const fadeUp = {
     }),
 };
 
-export default function About() {
+export default function About({ personalInfo, skills }) {
     const categories = [...new Set(skills.map((s) => s.category))];
 
     return (
